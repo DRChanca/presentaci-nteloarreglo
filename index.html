@@ -410,7 +410,7 @@ function tecla(e){if(e.metaKey||e.ctrlKey||e.altKey)return;var q=e.key,hecho=tru
   else if(q==='ArrowLeft'||q==='ArrowUp'||q==='PageUp'||q==='Backspace'){if(!e.repeat)ant()}
   else if(q==='F5'){}else if(q==='b'||q==='B'||q==='.'){var oc=$('#esc').style.visibility==='hidden';$('#esc').style.visibility=oc?'':'hidden';document.body.style.backgroundColor=oc?(D[k].bgs?D[k].bgs[paso]:D[k].bg):'#000'}else if(q==='f'||q==='F')pantalla();else if(q==='n'||q==='N')abrirNotas();else if(q==='Home'){inicio=0;ir(0,0)}else hecho=false;
   if(hecho)e.preventDefault()}
-document.addEventListener('keydown',tecla);document.addEventListener('click',function(){if(!(document.fullscreenElement||document.webkitFullscreenElement))pantalla()});
+document.addEventListener('keydown',tecla);document.addEventListener('click',function(e){if(e.clientX>=window.innerWidth*2/3)tecla({key:'ArrowRight',preventDefault:function(){}});else if(!(document.fullscreenElement||document.webkitFullscreenElement))pantalla()});
 var tq;document.addEventListener('mousemove',function(){document.body.classList.remove('quieto');clearTimeout(tq);tq=setTimeout(function(){document.body.classList.add('quieto')},1500)});
 function ajustar(){var w=window.innerWidth,g=window.innerHeight,z=Math.min(w/1920,g/1080);$('#esc').style.transform='translate('+((w-1920*z)/2)+'px,'+((g-1080*z)/2)+'px) scale('+z+')'}
 window.addEventListener('resize',ajustar);ajustar();
